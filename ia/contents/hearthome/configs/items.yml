@@ -1,0 +1,113 @@
+info:
+  namespace: hearthome
+items:
+  menu_profile:
+    enabled: true
+    display_name: '§d心之档案'
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/menu_profile
+  menu_ring:
+    enabled: true
+    display_name: '§6永恒誓约'
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/menu_ring
+  menu_family:
+    enabled: true
+    display_name: '§d温暖家园'
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/menu_family
+  menu_tree:
+    enabled: true
+    display_name: '§a心愿树'
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/menu_tree
+  menu_mail:
+    enabled: true
+    display_name: '§6家庭信笺'
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/menu_mail
+  menu_invite:
+    enabled: true
+    display_name: '§e邀请函'
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/menu_invite
+  menu_baby:
+    enabled: true
+    display_name: '§d新生命'
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/menu_baby
+  menu_heart:
+    enabled: true
+    display_name: '§c心跳'
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/menu_heart
+  menu_guide:
+    enabled: true
+    display_name: '§b家庭指南'
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/menu_guide
+  menu_history:
+    enabled: true
+    display_name: '§e纪念时光'
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/menu_history
+  contraceptive_pill:
+    enabled: true
+    display_name: '§d避孕药'
+    lore:
+      - '§7手持后右键，保护下一次成功行为。'
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/contraceptive_pill
+  baby_boy:
+    enabled: true
+    display_name: '§b新生男婴'
+    lore:
+      - '§7由父亲或母亲手持并使用 /family name 命名。'
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/baby_boy
+  baby_girl:
+    enabled: true
+    display_name: '§d新生女婴'
+    lore:
+      - '§7由父亲或母亲手持并使用 /family name 命名。'
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/baby_girl

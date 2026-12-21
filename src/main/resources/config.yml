@@ -1,0 +1,87 @@
+# HeartHome 1.2 • 保存为 UTF-8。storage 和 mysql 在重启时读取。
+# local 使用插件目录内的 data.yml；mysql 需要已存在的数据库。
+storage: local
+mysql:
+  host: 127.0.0.1
+  port: 3306
+  database: minecraft
+  user: hearthome
+  password: ''
+  # 非空时只读此环境变量，不回退到明文密码。
+  password-env: ''
+  prefix: hh_
+  # 同机可使用 PREFERRED。跨网络建议 VERIFY_IDENTITY 并配置受信证书。
+  ssl-mode: PREFERRED
+  connect-timeout-ms: 5000
+  socket-timeout-ms: 8000
+rules:
+  # 默认仅允许异性结婚。改为 false 后同样支持同性夫妻。
+  opposite-only: true
+  allow-gender-change-when-single: true
+  max-children: 6
+  invite-seconds: 60
+  # 同一玩家两次发起邀请之间的最短时间。
+  request-gap-seconds: 5
+intimacy:
+  enabled: true
+  # 每个游戏秒至少按一次潜行键。每次新按下女方受到 1 点基础伤害，重复按也算。
+  duration-seconds: 15
+  # 每个游戏日（主世界运行 24000 刻）恢复的百分比。100 一天满，50 两天满，200 半天满。
+  # 生效范围 1 至 10000，调整后从下次消耗开始计算。
+  semen-regen-percent-per-day: 100
+  # 使用附带的 1.2.0 声音包。死亡时播放，接收范围沿用双方确认的设置。
+  death-sound: 'hearthome:cry'
+  # 性欲值达到满值所需秒数。超过 duration-seconds 时按 duration-seconds 计算。
+  desire-seconds: 10
+  # 允许婚外互动。关闭后仍允许夫妻和双方均单身的玩家。
+  allow-affairs: true
+  # 只通知在线配偶，不显示对方名字。此项独立于声音设置。
+  notify-spouse: false
+  history-limit: 30
+  # 倒数准备时间与结束选择时间，单位为秒
+  ready-seconds: 3
+  choice-seconds: 20
+  # 女方正后方判定的半角，单位为度
+  behind-angle: 50
+  # 每隔多少个有效游戏秒触发一次系统台词及声音，0 关闭中途反应
+  reaction-seconds: 6
+  # 自带音效包内的事件名，留空则只播放提示音
+  sound: 'hearthome:voice'
+  finish-sound: 'hearthome:finish'
+  chime: true
+  distance: 5.0
+  cooldown-seconds: 300
+  # 仅控制外部伤害的中断，互动自身伤害不会直接中断。
+  cancel-on-damage: true
+  # PINK、BLUE、RED、GREEN、YELLOW、PURPLE、WHITE
+  bar-color: PINK
+  # SOLID、SEGMENTED_6、SEGMENTED_10、SEGMENTED_12、SEGMENTED_20
+  bar-style: SEGMENTED_10
+tree:
+  # 三个阶段依次为抽枝、开花、结果，最终阶段仍可以浇水。
+  stages: [3, 10, 30]
+  # 奖励由控制台执行，不带 /。仅对触发这次浇水的玩家发放。
+  # 可使用 {player} {uuid} {growth} {stage} 。空列表 [] 表示无奖励。
+  rewards:
+    daily: []
+    stage1:
+      - 'minecraft:give {player} minecraft:apple 2'
+    stage2:
+      - 'minecraft:give {player} minecraft:cherry_sapling 1'
+    stage3:
+      - 'minecraft:give {player} minecraft:golden_apple 1'
+mail:
+  enabled: true
+  capacity: 20
+  max-characters: 80
+  interval-seconds: 20
+pregnancy:
+  # Minecraft game days. One game day is 24000 world ticks.
+  game-days: 10
+  items:
+    contraceptive-pill: 'hearthome:contraceptive_pill'
+    baby-boy: 'hearthome:baby_boy'
+    baby-girl: 'hearthome:baby_girl'
+display:
+  date-format: 'yyyy-MM-dd'
+  time-zone: Asia/Shanghai

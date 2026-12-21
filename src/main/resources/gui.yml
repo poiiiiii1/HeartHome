@@ -1,0 +1,380 @@
+# 6 行箱子，槽位为 0~53。list 中间 4 行的内部 7 格留给分页内容。
+# 同一页面的槽位不能重复。物品名使用 Spigot 1.21.1 Material 枚举。
+titles:
+  home: '&8心之家  &d❀ &8家庭手册'
+  gender: '&8心之家  &d❀ &8角色登记'
+  confirm: '&8心之家  &8·  请确认'
+  invite: '&8心之家  &8·  {kind}邀请'
+  list-MARRY: '&8求婚对象  &8·  {page}/{pages}'
+  list-ADOPT: '&8认亲对象  &8·  {page}/{pages}'
+  list-INTIMATE: '&8选择互动对象  ·  {page}/{pages}'
+  sound: '&8声音与台词  ·  选择范围'
+  history: '&8我的互动记录  ·  {page}/{pages}'
+  finish: '&8完成互动  ·  请选择'
+  guide: '&8玩法手册  ·  悬停阅读，点击前往'
+  members: '&8家庭名册  &8·  {page}/{pages}'
+  inbox: '&8家书  &8·  {page}/{pages}'
+  pregnancy: '&d孕期信息  &8·  十日倒计时'
+layout:
+  home: {profile: 11, relationship: 13, family: 15, tree: 29, mail: 31, invite: 33, adopt: 21, intimate: 23, guide: 4, history: 39, vitals: 40, sound: 41, finish: 22, pregnancy: 43, leave: 45, close: 49}
+  pregnancy: {status: 22, pill: 31, back: 49}
+  gender: {male: 20, help: 22, female: 24}
+  confirm: {info: 13, 'yes': 30, 'no': 32}
+  list: {back: 49, prev: 47, next: 51, clear: 53, write: 4}
+  book: {"help-start":10,"help-marriage":11,"help-adoption":12,"help-tree":14,"help-mail":15,"help-leave":16,"help-pregnancy":17,"help-privacy":28,"help-position":29,"help-rhythm":30,"help-meters":32,"help-voices":33,"help-records":34,"help-health":39,"help-statistics":41,"back":49}
+items:
+  corner:
+    material: PINK_STAINED_GLASS_PANE
+    name: ' '
+    lore: []
+  border:
+    material: WHITE_STAINED_GLASS_PANE
+    name: ' '
+    lore: []
+  back:
+    material: ARROW
+    name: '&f返回家庭手册'
+    lore: []
+  close:
+    material: BARRIER
+    name: '&c关闭'
+    lore: []
+  male:
+    material: LIGHT_BLUE_DYE
+    name: '&b男'
+    lore: ["&7点击登记为男性角色"]
+  female:
+    material: PINK_DYE
+    name: '&d女'
+    lore: ["&7点击登记为女性角色"]
+  gender-help:
+    material: BOOK
+    name: '&f选择角色性别'
+    lore: ["&7用于婚姻和称谓，点击查看玩法手册"]
+  profile:
+    material: PLAYER_HEAD
+    ia-item: hearthome:menu_profile
+    name: '&f{name}  &8·  &d{gender}'
+    lore: ["&7身份  &f{status}","&7单身时点击申请修改性别"]
+  mail:
+    material: WRITABLE_BOOK
+    ia-item: hearthome:menu_mail
+    name: '&6家庭信箱'
+    lore: ["&7已保存  &f{count} / {capacity} 封","&7只保留最近的家书","&e点击查看或寄信"]
+  pending:
+    material: BELL
+    ia-item: hearthome:menu_invite
+    name: '&e待处理  &f{kind}'
+    lore: ["&7发起人  &f{actor}","&7剩余  &f{remaining} 秒","&e点击查看详情"]
+  empty:
+    material: PAPER
+    name: '&7暂时没有邀请'
+    lore: []
+  marry:
+    material: DIAMOND
+    ia-item: hearthome:menu_ring
+    name: '&d挑选求婚对象'
+    lore: ["&7仅显示在线且符合条件的玩家","&f双方同意后缔结婚约"]
+  guide:
+    material: BOOKSHELF
+    ia-item: hearthome:menu_guide
+    name: '&6成家指南'
+    lore: ["&7结婚后可共同认亲、培育心愿树","&7也可让已婚的玩家邀请你成为子女"]
+  family:
+    material: OAK_SIGN
+    ia-item: hearthome:menu_family
+    name: '&6家庭名册  &f{size} 人'
+    lore: ["&7查看在线状态与家庭称谓"]
+  couple:
+    material: GOLDEN_CARROT
+    ia-item: hearthome:menu_ring
+    name: '&d♥  &f{spouse}'
+    lore: ["&7纪念日  &f{date}","&7相伴  &f{days} 天","&7子女  &f{children} / {limit}"]
+  child:
+    material: HONEY_BOTTLE
+    ia-item: hearthome:menu_family
+    name: '&6我是家中的{status}'
+    lore: ["&7双亲  &f{parents}"]
+  adopt:
+    material: TOTEM_OF_UNDYING
+    ia-item: hearthome:menu_baby
+    name: '&a邀请子女'
+    lore: ["&7需要伴侣和被邀请人共同同意","&7当前  &f{children} / {limit}"]
+  intimate:
+    material: ROSE_BUSH
+    ia-item: hearthome:menu_heart
+    name: '&d夫妻亲密  &8·  &f{times} 次'
+    lore: ["&7仅限双方成年且自愿参与","&7持续 {seconds} 秒，距离不超过 {distance} 格","&7冷却剩余 {cooldown} 秒","&d点击查看并发出邀请"]
+  stop:
+    material: RED_DYE
+    name: '&c立即停止亲密互动'
+    lore: ["&7进度将取消，不计次数"]
+  leave:
+    material: OAK_DOOR
+    name: '&c离开家庭'
+    lore: ["&7将解除与双亲的关系","&7保留自己的家书，操作不可撤销"]
+  divorce:
+    material: SHEARS
+    name: '&c解除婚姻'
+    lore: ["&7将解散本家庭，心愿树与婚姻记录重置","&7双方及所有子女恢复单身","&c任何一方可单独确认，操作不可撤销"]
+  candidate:
+    material: PLAYER_HEAD
+    name: '&f{name} &8· &d{gender}'
+    lore: ["&7点击进入确认页"]
+  member:
+    material: PLAYER_HEAD
+    name: '&f{name}  {online}'
+    lore: ["&7{role}  &8·  &f{gender}"]
+  release:
+    material: PLAYER_HEAD
+    name: '&f{name}  {online}'
+    lore: ["&7{role}  &8·  &f{gender}","&c点击查看解除亲子关系选项"]
+  release-check:
+    material: LEAD
+    name: '&c与 {name} 解除亲子关系'
+    lore: ["&7对方将离开家庭，操作不可撤销"]
+  letter:
+    material: PAPER
+    name: '&6一封家书'
+    lore: ["{letter}"]
+  clear:
+    material: LAVA_BUCKET
+    name: '&c清空我的全部家书'
+    lore: ["&7不会影响其他成员的信箱","&c操作不可撤销"]
+  write:
+    material: FEATHER
+    name: '&6给全家寄信'
+    lore: ["&7最多 {max} 字，离线成员也能收到","&f点击获取写信命令"]
+  prev:
+    material: SPECTRAL_ARROW
+    name: '&e上一页'
+    lore: []
+  next:
+    material: SPECTRAL_ARROW
+    name: '&e下一页'
+    lore: []
+  nothing:
+    material: GLASS_BOTTLE
+    name: '&7这里暂时是空的'
+    lore: []
+  confirm:
+    material: LIME_CONCRETE
+    name: '&a确认此操作'
+    lore: []
+  accept:
+    material: LIME_CONCRETE
+    name: '&a我已阅读并同意'
+    lore: ["&7已同意 {agreed}/{required} 人"]
+  waiting:
+    material: CLOCK
+    name: '&e等待其他成员'
+    lore: ["&7已同意 {agreed}/{required} 人","&7点击返回首页"]
+  deny:
+    material: RED_CONCRETE
+    name: '&c拒绝或撤回'
+    lore: []
+  ask-MARRY:
+    material: DIAMOND
+    name: '&d向 {target} 求婚'
+    lore: ["&7对方同意后成为夫妻"]
+  ask-ADOPT:
+    material: NAME_TAG
+    name: '&a邀请 {target} 成为{role}'
+    lore: ["&7需伴侣与对方共同同意"]
+  view-MARRY:
+    material: DIAMOND
+    name: '&d{actor} 向 {target} 求婚'
+    lore: ["&7同意后将正式结婚","&7剩余 {remaining} 秒"]
+  view-ADOPT:
+    material: NAME_TAG
+    name: '&a邀请 {target} 成为{role}'
+    lore: ["&7双亲  &f{actor} 和 {partner}","&7子女身份下不能结婚或参与夫妻亲密","&7剩余 {remaining} 秒"]
+  ask-INTIMATE:
+    material: ROSE_BUSH
+    name: '&d邀请 {target} 进行夫妻亲密互动'
+    lore: ["&f确认即表示本人已成年且自愿参与","&7持续 {seconds} 秒，距离不超过 {distance} 格","&7随时 /family stop 停止"]
+  view-INTIMATE:
+    material: ROSE_BUSH
+    name: '&d{actor} 邀请 {target} 进行夫妻亲密互动'
+    lore: ["&f同意即表示本人已成年且自愿参与","&7持续 {seconds} 秒，距离不超过 {distance} 格","&7随时 /family stop 停止","&7邀请剩余 {remaining} 秒"]
+  tree0:
+    material: OAK_SAPLING
+    ia-item: hearthome:menu_tree
+    name: '&a心愿树  &8·  &f{stage}'
+    lore: ["&7全家成长值  &f{growth}","{next}","{today}"]
+  tree1:
+    material: OAK_LEAVES
+    ia-item: hearthome:menu_tree
+    name: '&a心愿树  &8·  &f{stage}'
+    lore: ["&7全家成长值  &f{growth}","{next}","{today}"]
+  tree2:
+    material: CHERRY_LEAVES
+    ia-item: hearthome:menu_tree
+    name: '&a心愿树  &8·  &f{stage}'
+    lore: ["&7全家成长值  &f{growth}","{next}","{today}"]
+  tree3:
+    material: GOLDEN_APPLE
+    ia-item: hearthome:menu_tree
+    name: '&a心愿树  &8·  &f{stage}'
+    lore: ["&7全家成长值  &f{growth}","{next}","{today}"]
+  status-male:
+    material: EXPERIENCE_BOTTLE
+    ia-item: hearthome:menu_heart
+    name: '&b精液值  &f{semen}%'
+    lore: ["&7每游戏日恢复 &b{regen}% &7· 满值才能射精","&7射精后归零，直接结束不会消耗","&7累计操死次数  &c{kills}","&e点击刷新"]
+  status-female:
+    material: GOLDEN_APPLE
+    ia-item: hearthome:menu_heart
+    name: '&d身体状态  &7·  剩余 {recover} 秒'
+    lore: ["&7恢复期间最大生命值 -10%，缓慢 III","&7倒计时为 0 表示已恢复","&7累计被操死次数  &c{deaths}","&e点击刷新"]
+  agree-rhythm:
+    material: LIME_CONCRETE
+    name: '&a我已成年并自愿同意'
+    lore: ["&f{male} 与 {female} · {relation}","&e声音和台词范围：{audience}","&c每次下蹲造成半颗心基础伤害，可能死亡","&c至少 {seconds} 点基础伤害，连按会增加","&6完成后女方生命上限 -10%、缓慢 III 一天","&7完成时保存记录，随时可用 /family stop","{notice}"]
+  manual:
+    material: ENCHANTED_BOOK
+    name: '&6玩法手册  &7· 点击阅读'
+    lore: ["&f登记、求婚、认亲、心愿树与家书","&7将鼠标移到各章图标查看步骤","&7点击章节直达对应功能"]
+  partners:
+    material: ROSE_BUSH
+    name: '&d亲密互动  &8·  &f选择对象'
+    lore: ["&7单身、已婚均可发起，需双方同意","&7夫妻次数 {times}  &8·  &7个人累计 {total}","&7持续 {seconds} 秒  &8·  &7冷却剩余 {cooldown} 秒","&e先看手册中的床面站位与节奏说明"]
+  partner:
+    material: PLAYER_HEAD
+    name: '&f{name}  &8·  &d{gender}'
+    lore: ["&7关系  &f{relation}","&7本次声音和台词  &f{audience}","{notice}","&e点击查看站位及确认条件"]
+  history:
+    material: BOOK
+    ia-item: hearthome:menu_history
+    name: '&6个人记录  &8·  &f{total} 次'
+    lore: ["&7本段婚姻内本人出轨 {affairs} 次","&7点击查看最近的对象、时间与结束选择"]
+  entry:
+    material: PAPER
+    name: '&f{name}  &8·  &d{type}'
+    lore: ["&7{time}","&7结束选择  &f{choice}"]
+  sound:
+    material: NOTE_BLOCK
+    name: '&b声音范围'
+    lore: ["&7我的选择  &f{preference}","&7双方都允许全服时才会公开","&e点击修改声音和台词的接收范围"]
+  sound-info:
+    material: JUKEBOX
+    name: '&f当前选择  &b{preference}'
+    lore: ["&7范围包括叫声、死亡呼喊和台词","&7邀请中及互动中无法更改，可先停止","&7爱心仍会被附近玩家看到","&7具体人声音效需安装附带的声音包"]
+  sound-private:
+    material: LIGHT_BLUE_WOOL
+    name: '&b仅双方'
+    lore: ["&7自己和另一位参与者可以听见","&7只要一方选此项就保持私密"]
+  sound-public:
+    material: ORANGE_WOOL
+    name: '&6允许全服'
+    lore: ["&e双方同意公开时，所有在线玩家","&e都能听见声音并看到带名字的台词","&7此选项会保存到下一次互动"]
+  finish-open:
+    material: NETHER_STAR
+    ia-item: hearthome:menu_heart
+    name: '&e重新打开结束选择'
+    lore: ["&7也可输入 /family finish"]
+  pregnancy-button:
+    material: PINK_DYE
+    ia-item: hearthome:menu_family
+    name: '&d孕育与避孕'
+    lore: ["&7查看孕期、孩子与避孕药说明", "&e点击打开生育信息"]
+  pregnant:
+    material: HONEY_BOTTLE
+    ia-item: hearthome:menu_family
+    name: '&d孕期进行中  &8·  {days} 游戏日'
+    lore: ["&7宝宝：{baby}", "&7另一位家长：{parent}", "&c最大生命减少 50%", "&c缓慢 III 与挖掘疲劳 II", "&7倒计时结束后会发放对应婴儿物品"]
+  not-pregnant:
+    material: PAPER
+    ia-item: hearthome:menu_family
+    name: '&a当前没有怀孕'
+    lore: ["&7避孕状态：{protection}", "&7未避孕的成功行为会开始十个游戏日孕期", "&e查看避孕药说明"]
+  pill-info:
+    material: PAPER
+    ia-item: hearthome:contraceptive_pill
+    name: '&d避孕药'
+    lore: ["&7在开始前手持避孕药右键使用", "&7药效保护下一次成功行为，并消耗一枚", "&7管理员可用 /family givepill <玩家> [数量] 发放", "&7当前状态：{protection}"]
+  finish-info:
+    material: NETHER_STAR
+    name: '&d进度已完成  &8·  &b精液值 {semen}%'
+    lore: ["&7只有精液值满 100% 才能射精","&7两种结束方式均记录并触发一天恢复期","&7射精时的声音及台词范围  &f{audience}","&7输入 /family stop 放弃，不计入记录"]
+  release-locked:
+    material: GRAY_DYE
+    name: '&7射精未解锁  &8· &b{semen}%'
+    lore: ["&7不足 100%，可以直接结束","&e点击刷新，或用 /family finish 重开"]
+  release-yes:
+    material: PINK_DYE
+    name: '&d射精并结束'
+    lore: ["&7精液值归零，叫声范围为 {audience}"]
+  release-no:
+    material: LIGHT_BLUE_DYE
+    name: '&b不射精，直接结束'
+    lore: ["&7正常保存本次记录，无结束叫声"]
+  ask-rhythm:
+    material: ROSE_BUSH
+    name: '&d邀请 {target}  &8·  &f{relation}'
+    lore: ["&f男方 {male}  &8·  &f女方 {female}","&7两人站在床面，男方在女方身后","&7男方每秒重新下蹲，满值可选择射精","&c每蹲一次女方受 1 点基础伤害，可能死亡","&c至少 {seconds} 点；连按会追加，停止不返还","&6完成后女方生命上限 -10%、缓慢 III 一天","&7女方台词和声音发给","&e{audience}  &8·  &7附近可见爱心","&7完成会保存对象、时间和结束选择","{notice}","&f确认即表示本人已成年，自愿参与","&7随时 /family stop 停止"]
+  view-rhythm:
+    material: ROSE_BUSH
+    name: '&d{actor} 邀请你  &8·  &f{relation}'
+    lore: ["&f男方 {male}  &8·  &f女方 {female}","&7两人站在床面，男方在女方身后","&7男方每秒重新下蹲，满值可选择射精","&c每蹲一次女方受 1 点基础伤害，可能死亡","&c至少 {seconds} 点；连按会追加，停止不返还","&6完成后女方生命上限 -10%、缓慢 III 一天","&7女方台词和声音发给","&e{audience}  &8·  &7附近可见爱心","&7完成会保存对象、时间和结束选择","{notice}","&f确认即表示本人已成年，自愿参与","&7随时 /family stop 停止","&e邀请剩余 {remaining} 秒"]
+  help-start:
+    material: COMPASS
+    name: '&61  &f开始与邀请'
+    lore: ["&7输入 /family 登记角色性别。","&7单身时可按服规点击个人头像修改。","&7有人邀请你时，用 /family 查看详情，","&7在 {timeout} 秒内点击同意或拒绝。","&7同一时间只能参与一个邀请。","&7/family home 可随时回到手册首页。","&e点击返回主页"]
+  help-marriage:
+    material: DIAMOND
+    name: '&62  &f求婚与婚姻'
+    lore: ["&7双方都需单身，本服为{marriage}。","&7在求婚列表选择已登记的在线玩家，","&7核对名字，点击确认发出邀请。","&7对方同意后可在主页看到伴侣、","&7纪念日和相伴天数。","&e点击打开求婚列表"]
+  help-adoption:
+    material: NAME_TAG
+    name: '&63  &f邀请儿子或女儿'
+    lore: ["&7夫妻中的一人选择单身玩家，","&7伴侣和被邀请人都同意后加入家庭。","&7称谓取决于加入者的角色性别。","&7每户最多 {limit} 名子女。","&7子女身份期间无法结婚或参与亲密互动。","&e点击打开认亲列表"]
+  help-tree:
+    material: CHERRY_SAPLING
+    name: '&64  &f心愿树与奖励'
+    lore: ["&7家人每天各浇水一次，成长值全家共享。","&7按 {zone} 的午夜重置资格。","&7成长阈值依次为 {stages}。","&7幼苗 → 抽枝 → 花开 → 结果。","&7浇水者可获得服主配置的每日和阶段奖。","&e点击回主页，选择树苗浇水"]
+  help-mail:
+    material: WRITABLE_BOOK
+    name: '&65  &f寄信与收信'
+    lore: ["&7点击信箱上方的羽毛，再点聊天中的命令。","&7也可以输入 /family mail 内容。","&7每封最多 {max} 字，离线家人也能收到。","&7每人保留最近 {capacity} 封，旧信会被替换。","&7清空只会删除自己收到的信。","&e点击查看信箱"]
+  help-leave:
+    material: OAK_DOOR
+    name: '&66  &f离家、解除认亲与离婚'
+    lore: ["&7子女可从主页选择离开家庭。","&7父母可从名册点击子女解除关系。","&7夫妻任一方确认离婚，全家恢复单身，","&7树和当段婚姻的统计重置。","&7个人信件和个人记录保留。","&e点击返回主页"]
+  help-pregnancy:
+    material: PAPER
+    ia-item: hearthome:menu_baby
+    name: '&6孕期与迎接新成员'
+    lore: ["&7成功结束互动后，未预先避孕会怀孕。","&7孕期持续 {pregnancy_days} 个游戏日。","&7孕期最大生命减少 50%，获得缓慢 III","&7与挖掘疲劳 II；分娩后效果结束。","&7右键手持避孕药，为下一次成功互动避孕。","&7管理员用 /family givepill <玩家> [数量] 发药。","&7分娩物品发给母亲，任一父母手持输入","&f/family name <名字> &7即可登记孩子。","&e点击打开孕期状态"]
+  help-privacy:
+    material: PAPER
+    name: '&67  &f选择对象与同意'
+    lore: ["&7仅限成年玩家，一男一女自愿参加。","&7当前婚外互动{affair}。","&7在主页选亲密互动，或输入","&7/family intimate 玩家名。","&7确认前检查对象、关系和有效声音范围。","&7任何时候可用 /family stop 取消。","&e点击选择对象"]
+  help-position:
+    material: RED_BED
+    name: '&68  &f站位与朝向'
+    lore: ["&7同一张床的两半或相邻床均可。","&7双脚站在床面，不要右键睡觉。","&7例：女方面朝北，男方站她南面。","&7两人相距不超过 {distance} 格。","&7确认时开始检查，移动出范围会停止。","&7等待开始时请保持站位。","&e点击选择对象"]
+  help-rhythm:
+    material: CLOCK
+    name: '&69  &f下蹲节奏'
+    lore: ["&7倒数 {ready} 秒后，男方看到提示时","&7按一下潜行键，再松开，下一秒重复。","&7每秒都需要一次新的下蹲，共 {seconds} 秒。","&7多按不加速，每次按下都会造成伤害。","&7漏按、离开床面、死亡或下线会中断。","&e点击选择对象"]
+  help-meters:
+    material: NETHER_STAR
+    name: '&610  &f数值与结束'
+    lore: ["&7双方性欲值在 {desire} 秒达到 100%。","&7精液值每个游戏日恢复 {regen}%，上限 100%。","&7射精消耗全部，未满 100% 只能直接结束。","&7进度满后停止下蹲并保持站位，","&7男方有 {choice} 秒选射精或直接结束。","&7关闭菜单可用 /family finish 重新打开。","&7超时取消，未完成不会记录。","&e点击选择对象"]
+  help-voices:
+    material: NOTE_BLOCK
+    name: '&611  &f爱心、叫声和台词'
+    lore: ["&7默认仅双方收到叫声、死亡呼喊和台词。","&7双方都允许公开时，全服可听可见台词。","&7声音包提供人声，进度条只有两人可见。","&7爱心粒子可被周围玩家看见。","&7邀请发出后锁定范围，要更改请先停止。","&e点击设置声音范围"]
+  help-records:
+    material: BOOK
+    name: '&612  &f个人记录与出轨'
+    lore: ["&7完成后保存双方名字对应的账号、时间和选择。","&7婚内与配偶之外的人完成互动，","&7仅已婚一方记出轨，两人已婚时各记一次。","{notice}","&7最近 {history} 条可查，冷却 {cooldown} 秒。","&e点击打开自己的记录"]
+  help-health:
+    material: GLISTERING_MELON_SLICE
+    name: '&613  &f伤害与恢复'
+    lore: ["&7准备和选项阶段下蹲不扣血。","&c进行中每次新下蹲造成 1 点基础伤害，","&c女方可能死亡，同一秒多按也会扣血。","&7正常完成后，女方生命上限降低 10%，","&7同时缓慢 III，持续主世界 24000 刻。","&7再次完成会刷新时间，效果不叠加。","&e回主页查看身体状态"]
+  help-statistics:
+    material: SKELETON_SKULL
+    name: '&614  &f死亡统计'
+    lore: ["&7互动期间女方死亡，双方各记一次，","&7分别计入操死次数与被操死次数。","&7死亡立即中断，不视为正常完成，","&7不消耗精液值，也不新增恢复期。","&7统计跨婚姻保留，死亡呼喊沿用声音范围。","&e回主页查看统计"]

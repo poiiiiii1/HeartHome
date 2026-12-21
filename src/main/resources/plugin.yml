@@ -1,0 +1,19 @@
+name: HeartHome
+main: cn.hearthome.HeartHome
+version: 1.3.0
+softdepend: [ItemsAdder, PlaceholderAPI]
+api-version: '1.21'
+description: 性别、婚姻、家庭与双方确认的亲密互动
+commands:
+  family:
+    description: 打开家庭菜单
+    aliases: [hh, jiating]
+    usage: /family
+permissions:
+  hearthome.use:
+    default: true
+  hearthome.intimacy:
+    description: 允许成年玩家确认亲密互动
+    default: true
+  hearthome.admin:
+    default: op
