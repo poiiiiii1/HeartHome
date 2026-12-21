@@ -3,9 +3,9 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>cn.hearthome</groupId>
   <artifactId>HeartHome</artifactId>
-  <version>1.3.0</version>
+  <version>1.4.0</version>
   <properties>
-    <maven.compiler.release>21</maven.compiler.release>
+    <maven.compiler.release>16</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
   <repositories>
@@ -22,7 +22,7 @@
   <dependencies>
     <dependency>
       <groupId>org.spigotmc</groupId><artifactId>spigot-api</artifactId>
-      <version>1.21.1-R0.1-SNAPSHOT</version><scope>provided</scope>
+      <version>1.16.5-R0.1-SNAPSHOT</version><scope>provided</scope>
     </dependency>
     <dependency>
       <groupId>me.clip</groupId><artifactId>placeholderapi</artifactId>

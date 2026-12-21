@@ -16,6 +16,7 @@ import java.util.regex.*;
 
 final class Settings {
     final YamlConfiguration cfg,msg,gui;
+    final Map<String,Material> menuMaterials;
     final Family.Rules rules;
     final long timeout,gap;
     final int duration,desire,ready,choice,reaction;
@@ -121,10 +122,14 @@ final class Settings {
         format=DateTimeFormatter.ofPattern(cfg.getString("display.date-format"),Locale.CHINA)
                 .withZone(ZoneId.of(cfg.getString("display.time-zone")));
         format.format(Instant.now());
+        var materials=new HashMap<String,Material>();
         for (String key:gui.getConfigurationSection("items").getKeys(false)) {
-            Material m=Material.valueOf(gui.getString("items."+key+".material"));
-            if (org.bukkit.Bukkit.getServer()!=null && (!m.isItem() || m.isAir())) throw new IllegalArgumentException("gui.yml: "+key);
+            var item=Objects.requireNonNull(gui.getConfigurationSection("items."+key),key);
+            if (!item.isString("material") || (item.contains("fallback-material") && !item.isString("fallback-material")))
+                throw new IllegalArgumentException("gui.yml: items."+key+".material / fallback-material");
+            materials.put(key,Compat.menuMaterial(item.getString("material"),item.getString("fallback-material")));
         }
+        menuMaterials=Map.copyOf(materials);
         for (String layout:gui.getConfigurationSection("layout").getKeys(false)) {
             var seen=new HashSet<Integer>();
             for (var e:gui.getConfigurationSection("layout."+layout).getValues(false).entrySet()) {

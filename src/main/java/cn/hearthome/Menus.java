@@ -13,6 +13,7 @@ import static cn.hearthome.Invites.Invite;
 
 final class Menus implements Listener {
     final HeartHome h;
+    private final Map<UUID,Page> openPages=new HashMap<>();
     Menus(HeartHome plugin) { h=plugin; }
     private final class Page implements InventoryHolder {
         final Inventory inv;
@@ -35,7 +36,7 @@ final class Menus implements Listener {
         }
         void item(int slot,String type,Map<String,String> args,Runnable click) {
             var s=Objects.requireNonNull(h.cfg.gui.getConfigurationSection("items."+type),type);
-            Material fallback=Material.valueOf(s.getString("material"));
+            Material fallback=h.cfg.menuMaterials.get(type);
             String custom=s.getString("ia-item");
             ItemStack item=custom==null?new ItemStack(fallback):h.items.menu(custom,fallback);
             var meta=Objects.requireNonNull(item.getItemMeta());
@@ -62,7 +63,7 @@ final class Menus implements Listener {
     }
     @EventHandler(priority=EventPriority.HIGHEST)
     public void click(InventoryClickEvent event) {
-        if (!(event.getView().getTopInventory().getHolder() instanceof Page page)) return;
+        if (!(event.getInventory().getHolder() instanceof Page page)) return;
         event.setCancelled(true);
         if (!(event.getWhoClicked() instanceof Player p) || !p.getUniqueId().equals(page.owner) || page.clicked ||
                 !(event.getClick()==ClickType.LEFT || event.getClick()==ClickType.RIGHT)) return;
@@ -70,16 +71,27 @@ final class Menus implements Listener {
         if (action==null) return;
         page.clicked=true;
         Bukkit.getScheduler().runTask(h,()->{
-            if (!p.isOnline() || p.getOpenInventory().getTopInventory().getHolder()!=page) return;
+            if (!p.isOnline() || openPages.get(page.owner)!=page) return;
             p.closeInventory();
             h.run(p,action);
         });
     }
     @EventHandler public void drag(InventoryDragEvent event) {
-        if (event.getView().getTopInventory().getHolder() instanceof Page) event.setCancelled(true);
+        if (event.getInventory().getHolder() instanceof Page) event.setCancelled(true);
+    }
+    // InventoryView changed from a class to an interface. Track our pages from the stable events.
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
+    public void open(InventoryOpenEvent event) {
+        if (event.getInventory().getHolder() instanceof Page page)
+            openPages.put(event.getPlayer().getUniqueId(),page);
+    }
+    @EventHandler public void close(InventoryCloseEvent event) {
+        if (event.getInventory().getHolder() instanceof Page page)
+            openPages.remove(event.getPlayer().getUniqueId(),page);
     }
     void closeAll() {
-        for (Player p:Bukkit.getOnlinePlayers()) if (p.getOpenInventory().getTopInventory().getHolder() instanceof Page) p.closeInventory();
+        for (Player p:Bukkit.getOnlinePlayers()) if (openPages.containsKey(p.getUniqueId())) p.closeInventory();
+        openPages.clear();
     }
     void confirm(Player p,String type,Map<String,String> args,Runnable yes) {
         Page page=new Page(p,"confirm","confirm",args);
@@ -270,7 +282,8 @@ final class Menus implements Listener {
     }
     void closeFinish(HeartHome.Session s) {
         Player p=Bukkit.getPlayer(s.male);
-        if (p!=null && p.getOpenInventory().getTopInventory().getHolder() instanceof Page page && page.finishFor==s)
+        Page page=openPages.get(s.male);
+        if (p!=null && page!=null && page.finishFor==s)
             p.closeInventory();
     }
     void sound(Player p) {

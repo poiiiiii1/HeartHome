@@ -67,7 +67,7 @@ tree:
     stage1:
       - 'minecraft:give {player} minecraft:apple 2'
     stage2:
-      - 'minecraft:give {player} minecraft:cherry_sapling 1'
+      - 'minecraft:give {player} minecraft:oak_sapling 1'
     stage3:
       - 'minecraft:give {player} minecraft:golden_apple 1'
 mail:

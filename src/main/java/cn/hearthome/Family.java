@@ -91,7 +91,7 @@ final class Family {
         Person withVitals(Vitals value) { return new Person(name,sex,spouse,since,first,second,times,last,extras,diary,value,birth); }
         Person withBirth(BirthState value) { return new Person(name,sex,spouse,since,first,second,times,last,extras,diary,vitals,value); }
         long cooldown(Rules rules,long now) {
-            long recent=diary.entries().isEmpty()?last:Math.max(last,diary.entries().getFirst().time());
+            long recent=diary.entries().isEmpty()?last:Math.max(last,diary.entries().get(0).time());
             return recent==0?0:Math.max(0,(rules.cooldownMs()-(now-recent)+999)/1000);
         }
         Relation relation(UUID other,Person partner) {

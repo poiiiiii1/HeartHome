@@ -52,7 +52,7 @@ public final class HeartHome extends JavaPlugin implements Listener {
             recovery=new Recovery(this);
             pregnancyEffects=new PregnancyEffects(this);
             items=new ItemsAdderBridge(this);
-            gameTick=Bukkit.getWorlds().getFirst().getGameTime();
+            gameTick=Bukkit.getWorlds().get(0).getGameTime();
             menu=new Menus(this);
             if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
                 try { unregister=Panel.attach(this); }
@@ -495,8 +495,8 @@ public final class HeartHome extends JavaPlugin implements Listener {
                 Location at=participant? speaker.getLocation():listener.getLocation();
                 if (!sound.isBlank()) listener.playSound(at,sound,SoundCategory.PLAYERS,1.0f,1f);
                 if (cfg.chime) {
-                    if (fatal) listener.playSound(at,Sound.ENTITY_GHAST_SCREAM,0.45f,1.5f);
-                    else listener.playSound(at,Sound.BLOCK_AMETHYST_BLOCK_CHIME,0.22f,release?1.45f:1.15f);
+                    if (fatal) listener.playSound(at,"minecraft:entity.ghast.scream",0.45f,1.5f);
+                    else listener.playSound(at,Compat.chime(),0.22f,release?1.45f:1.15f);
                 }
             }
         }
@@ -547,7 +547,7 @@ public final class HeartHome extends JavaPlugin implements Listener {
                 for (UUID id:invite.members()) {
                     Person p=family.need(id);
                     group(List.of(id),"recorded",Map.of("total",""+p.diary().total(),"affairs",""+p.diary().affairs()));
-                    if (cfg.notifySpouse && p.diary().entries().getFirst().relation()==Relation.AFFAIR)
+                    if (cfg.notifySpouse && p.diary().entries().get(0).relation()==Relation.AFFAIR)
                         group(List.of(p.spouse()),"spouse-alert",Map.of("name",name(id)));
                 }
             });
@@ -574,7 +574,7 @@ public final class HeartHome extends JavaPlugin implements Listener {
         pregnancyEffects.sync(p,pregnant,!pregnant && remaining>0);
     }
     private void pulse() {
-        gameTick=Bukkit.getWorlds().getFirst().getGameTime();
+        gameTick=Bukkit.getWorlds().get(0).getGameTime();
         if (family==null) return;
         if (tick++%10==0) {
             for (Invite i:invites.expired(now())) cancel(i.actor(),"expired");

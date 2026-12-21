@@ -1,6 +1,7 @@
 package cn.hearthome;
 
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.Material;
 import java.nio.file.*;
 import java.util.*;
 import java.sql.*;
@@ -48,6 +49,12 @@ public final class FamilyTest {
     }
     public static void main(String[] args) throws Exception {
         var c=new Settings(read("config"),read("messages"),read("gui"));
+        expect(c.menuMaterials.get("tree2")!=null && c.menuMaterials.get("tree3")!=null);
+        expect(Compat.menuMaterial("CHERRY_LEAVES",null)==Optional.ofNullable(Material.getMaterial("CHERRY_LEAVES")).orElse(Material.OAK_LEAVES));
+        expect(Compat.menuMaterial("CHERRY_SAPLING",null)==Optional.ofNullable(Material.getMaterial("CHERRY_SAPLING")).orElse(Material.OAK_SAPLING));
+        expect(Compat.menuMaterial("FUTURE_TEST_ITEM","BOOK")==Material.BOOK);
+        expect(Compat.menuMaterial("FUTURE_TEST_ITEM",null)==Material.PAPER);
+        expect(Compat.menuMaterial("BOOK","PAPER")==Material.BOOK);
         expect(c.gui.getInt("layout.confirm.yes")==30 && c.gui.getInt("layout.confirm.no")==32);
         for (String slot:"profile relationship family tree mail invite adopt intimate leave close guide sound history finish vitals pregnancy".split(" "))
             expect(c.gui.isInt("layout.home."+slot));
@@ -210,9 +217,9 @@ public final class FamilyTest {
         rejects("cooldown",()->f.finish(other,b,rules,10000,1000,true));
         f.finish(other,b,rules,400000,1000,true);
         expect(f.need(b).diary().affairs()==1 && f.need(other).diary().affairs()==0);
-        expect(f.need(b).diary().entries().getFirst().relation()==Relation.AFFAIR);
-        expect(f.need(other).diary().entries().getFirst().relation()==Relation.GUEST);
-        expect(f.need(other).diary().entries().getFirst().release());
+        expect(f.need(b).diary().entries().get(0).relation()==Relation.AFFAIR);
+        expect(f.need(other).diary().entries().get(0).relation()==Relation.GUEST);
+        expect(f.need(other).diary().entries().get(0).release());
         expect(f.need(b).times()==1 && f.need(a).times()==1 && f.need(a).diary().entries().size()==1);
         expect(Panel.value(f,c,b,"affair_count",0,1000).equals("1"));
         expect(Panel.value(f,c,b,"intimacy_total",0,1000).equals("2"));
@@ -242,7 +249,7 @@ public final class FamilyTest {
         expect(trial.need(b).diary().affairs()==0 && trial.need(b).diary().total()==2);
         rejects("cooldown",()->trial.finish(other,b,rules,400001,1000,true));
         trial.finish(other,b,monogamy,800000,1000,false);
-        expect(trial.need(b).diary().entries().getFirst().relation()==Relation.SINGLE);
+        expect(trial.need(b).diary().entries().get(0).relation()==Relation.SINGLE);
         trial.apply(Kind.MARRY,a,b,null,rules,810000);
         trial.apply(Kind.MARRY,other,girl,null,rules,810000);
         trial.finish(other,b,rules,1200000,1000,false);

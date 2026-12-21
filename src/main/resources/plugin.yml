@@ -1,8 +1,8 @@
 name: HeartHome
 main: cn.hearthome.HeartHome
-version: 1.3.0
+version: 1.4.0
 softdepend: [ItemsAdder, PlaceholderAPI]
-api-version: '1.21'
+api-version: '1.16'
 description: 性别、婚姻、家庭与双方确认的亲密互动
 commands:
   family:

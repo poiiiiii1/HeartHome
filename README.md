@@ -1,14 +1,33 @@
-# 心之家 HeartHome 1.3.0
+# 心之家 HeartHome
 
 <p align="center">
   <img src="assets/hearthome-logo.png" alt="HeartHome logo: a heart shaped home with a growing sprout" width="200">
 </p>
 
-面向 Spigot 1.21.1，Java 21。所有玩家关系按 UUID 保存。基础玩法可独立运行，PlaceholderAPI 用于接入其他面板，MySQL 可选。
+HeartHome 是 Minecraft Java 版的家庭角色扮演插件。玩家可以在 GUI 中结婚、认亲、收发家书和照料心愿树。所有玩家关系按 UUID 保存；默认使用本地存储，也可切换到 MySQL。ItemsAdder 可美化菜单和自定义物品，PlaceholderAPI 可将信息展示到其他面板。
+
+## 服务端兼容性
+
+HeartHome 1.4.0 使用同一个 JAR，最低要求 Minecraft 1.16.5 和 Java 16，面向采用 Bukkit API 的 Spigot、Paper 及其常规分支。Java 版本也必须满足服务端要求。
+
+| Minecraft 服务端版本 | Java 建议 |
+| --- | --- |
+| 1.16.5 | Java 16 |
+| 1.17.x–1.20.4 | Java 17 |
+| 1.20.5–1.21.x | Java 21 |
+| 26.1–26.4.1 | Java 25 |
+
+已在 Paper 1.16.5、1.17.1、1.18.2、1.19.4、1.20.4、1.20.6、1.21.1、1.21.11、26.1.2、26.2、26.3 和 26.4.1 上抽测了插件启动、`family status`、菜单物品元数据和生命属性修正。Paper 26.4.1 使用 Alpha 构建；扩展插件和客户端资源包的兼容范围另计。
+
+- 下载：[GitHub Releases](https://github.com/poiiiiii1/HeartHome/releases)。只需要插件时下载 JAR；需要 ItemsAdder 贴图时下载部署 ZIP。
+- 基础玩法不依赖 ItemsAdder 或 PlaceholderAPI。安装扩展时，请选择与实际 Minecraft 版本匹配的扩展版本。ItemsAdder 资源包应在目标服务器重新执行 `/iazip` 生成。
+- 旧版本会用橡树树叶和树苗替换菜单里的樱花图标。自定义图标可在 `gui.yml` 的对应物品下添加 `fallback-material: PAPER`；没有合适图标时使用纸张。
+- 客户端声音包是可选资源，跨 Minecraft 大版本时应按客户端的资源包格式单独适配。
+- 不支持 1.16.5 之前的服务端、Folia、Fabric、Forge 或 NeoForge。
 
 ## 第一次安装
 
-1. 停服，把 `HeartHome-1.3.0.jar` 放到服务器的 `plugins` 文件夹。需要面板变量时同时安装 PlaceholderAPI。启动服务器。
+1. 停服，把 `HeartHome-1.4.0.jar` 放到服务器的 `plugins` 文件夹。需要面板变量时同时安装 PlaceholderAPI。启动服务器。
 2. 控制台输入 `family status`。默认应显示 local。首次启动会生成 `plugins/HeartHome/`，改配置时请使用 UTF-8。
 3. 玩家输入 `/family` 或 `/hh` 登记角色性别。邀请到来时，`/family` 直接打开待确认页，`/family home` 始终打开主页。
 4. 体验完整流程需要三个账号。前两个账号登记不同性别，一方在求婚列表选择另一方并确认，对方打开菜单同意。夫妻一方再邀请第三人，另一方和第三人都同意后才会认亲。子女称谓按第三人的角色性别显示。单个玩家只允许同时参与一份邀请。
@@ -16,7 +35,7 @@
 
 ## 从旧版升级
 
-停服并备份插件目录和数据库。移走旧版 HeartHome JAR，只放一份 `HeartHome-1.3.0.jar`。旧版三个配置文件可以保留。新增项在内存中补齐，不会改写磁盘上的自定义配置。若要调整新项目，请参考源码包的 `src/main/resources`。旧版互动确认、数值及声音等说明会自动采用新规则；替换为新版 gui.yml 后可自定义各项。主页新增第 40 格，手册新增第 39 和 41 格，定制过布局时请检查有无冲突。
+停服并备份插件目录和数据库。移走旧版 HeartHome JAR，只放一份 `HeartHome-1.4.0.jar`。旧版三个配置文件可以保留；新增项在内存中补齐，不会改写磁盘上的自定义配置。若把旧配置迁到 Minecraft 1.19.4 或更早版本，请把心愿树奖励中的 `minecraft:cherry_sapling` 改为 `minecraft:oak_sapling`。从早于 1.3.0 的版本升级且曾自定义 GUI 时，请核对主页第 40 格和手册第 39、41 格有无冲突。
 
 **旧服会保留原有时长。** 旧版默认 30 秒，每秒一次下蹲合计 30 点基础伤害，普通角色只有 20 点生命。想采用新版节奏，请在已有 `config.yml` 的 `intimacy:` 下修改或添加这些子项（不要重复创建同名节点），然后运行 `family reload`。
 
@@ -127,7 +146,7 @@ tree:
     stage1:
       - 'minecraft:give {player} minecraft:apple 2'
     stage2:
-      - 'minecraft:give {player} minecraft:cherry_sapling 1'
+      - 'minecraft:give {player} minecraft:oak_sapling 1'
       - 'minecraft:experience add {player} 50 points'
     stage3:
       - 'minecraft:give {player} minecraft:golden_apple 1'
@@ -212,9 +231,9 @@ mysql:
 
 - `config.yml` 管理存储、邀请、婚姻限制、亲密互动、心愿树、奖励、家书和时区。配置时长的单位为秒，距离为格。
 - `messages.yml` 管理消息、身份标签和进度条文字。`gui.yml` 管理页面标题、槽位、物品、名称和说明。使用 & 颜色码。每页固定 54 格，从 0 到 53。确认键名 'yes' 和 'no' 保留引号。列表中间 28 格为自动分页区。
-- 在 IDEA 打开解压后的 `pom.xml`，选择 JDK 21 或更高版本，加载 Maven 项目，执行 package。Windows 也可以在源码根目录运行 `.\build.ps1`，需要 javac、jar、java 和 curl.exe。脚本会下载固定版本编译依赖、核验 SHA-256、执行测试并输出 `target/HeartHome-1.3.0.jar`。Maven 与脚本是两条独立构建路径，发布用脚本构建。
-- 依赖版本为 Spigot API 1.21.1-R0.1（脚本锁定构建 54）、PlaceholderAPI 2.11.6 和仅限测试的 H2 2.3.232。JAR 内无测试类或外部 API。
-- 已执行 670 项程序检查，覆盖角色、双向婚姻、三方邀请、拒绝无效操作、计时、奖励阶段、家书、面板返回值、配置、YAML 读回与备份、H2 MySQL 模式事务、并发版本冲突及失败回滚。建议开服前按下表核对。
+- 在 IDEA 打开 `pom.xml`，选择 JDK 17 或更高版本，加载 Maven 项目，执行 `mvn package`。Windows 也可以在源码根目录运行 `.\build.ps1`，需要 javac、jar、java 和 curl.exe。脚本会下载固定版本编译依赖、核验 SHA-256、执行测试并输出 `target/HeartHome-1.4.0.jar`。
+- 以 Spigot API 1.16.5-R0.1 为编译基准，集成 API 为 PlaceholderAPI 2.11.6，测试使用 H2 2.3.232。JAR 内无测试类或外部 API。
+- 自动检查覆盖角色、关系、计时、奖励、家书、面板返回值、菜单图标回退、配置、YAML 读回与备份及 H2 MySQL 模式的事务与失败回滚。建议开服前按下表核对。
 
 | 实服操作 | 预期结果 |
 | --- | --- |
