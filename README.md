@@ -1,5 +1,9 @@
 # 心之家 HeartHome 1.3.0
 
+<p align="center">
+  <img src="assets/hearthome-logo.png" alt="HeartHome logo: a heart shaped home with a growing sprout" width="200">
+</p>
+
 面向 Spigot 1.21.1，Java 21。所有玩家关系按 UUID 保存。基础玩法可独立运行，PlaceholderAPI 用于接入其他面板，MySQL 可选。
 
 ## 第一次安装
